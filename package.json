@@ -1,0 +1,22 @@
+{
+  "name": "slowbooks",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @slowbooks/api dev & pnpm --filter @slowbooks/web dev",
+    "dev:api": "pnpm --filter @slowbooks/api dev",
+    "dev:web": "pnpm --filter @slowbooks/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:api": "pnpm --filter @slowbooks/api test",
+    "db:init": "pnpm --filter @slowbooks/db build"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@slowbooks/desktop",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "tsc -p tsconfig.json",
+    "package": "tsc -p tsconfig.json && electron-builder",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@slowbooks/api": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

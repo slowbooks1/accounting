@@ -6,13 +6,17 @@
     "dev": "pnpm --filter @slowbooks/api dev & pnpm --filter @slowbooks/web dev",
     "dev:api": "pnpm --filter @slowbooks/api dev",
     "dev:web": "pnpm --filter @slowbooks/web dev",
-    "build": "pnpm -r build",
+    "build": "pnpm --filter @slowbooks/shared build && pnpm --filter @slowbooks/db build && pnpm --filter @slowbooks/api build && pnpm --filter @slowbooks/web build",
+    "build:desktop": "pnpm run build && pnpm --filter @slowbooks/desktop build && pnpm --filter @slowbooks/desktop package",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "test:api": "pnpm --filter @slowbooks/api test",
-    "db:init": "pnpm --filter @slowbooks/db build"
+    "db:init": "pnpm --filter @slowbooks/db build",
+    "clean": "pnpm -r exec -- rm -rf dist"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "playwright": "^1.58.2",
     "typescript": "^5.4.5"
   },
   "engines": {

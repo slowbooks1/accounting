@@ -1,6 +1,8 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
+      "Bash(cd:*)",
       "Bash(git:*)",
       "Bash(pnpm:*)",
       "Bash(npx:*)",
@@ -18,7 +20,41 @@
       "Bash(head:*)",
       "Bash(tail:*)",
       "Bash(echo:*)",
-      "Bash(winget install:*)"
+      "Bash(winget install:*)",
+      "Bash(while read:*)",
+      "Bash(do echo:*)",
+      "Read(//h/SB/**)",
+      "Bash(done)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "mcp__claude_ai_Slack__slack_read_channel",
+      "mcp__claude_ai_Slack__slack_send_message",
+      "mcp__claude_ai_Slack__slack_search_public_and_private",
+      "Write(H:\\SB\\**)",
+      "Write(h:\\SB\\**)",
+      "Write(h:/SB/**)",
+      "Write",
+      "Edit(H:\\SB\\**)",
+      "Edit(h:\\SB\\**)",
+      "Edit(h:/SB/**)",
+      "Edit",
+      "Bash",
+      "WebSearch"
+    ],
+    "defaultMode": "dontAsk"
+  },
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "Send a Slack message to channel U09NHV46Q3Y with the following permission request details. Format it concisely: Tool: [tool name], Arguments: [brief summary]. Here is the request: $ARGUMENTS",
+            "timeout": 30,
+            "statusMessage": "Sending permission request to Slack..."
+          }
+        ]
+      }
     ]
   }
 }

@@ -6,3 +6,14 @@ dist/
 .env
 .env.local
 *.tsbuildinfo
+
+# Test output
+test-results/
+playwright-report/
+
+# Claude runtime
+.claude/scheduled_tasks.lock
+
+# Temp build artifacts
+apps/web/src/pages/_*.b64
+apps/web/src/pages/_writer.mjs

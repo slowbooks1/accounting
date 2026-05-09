@@ -3,6 +3,8 @@ import { Kysely, PostgresDialect, SqliteDialect } from 'kysely'
 import { Pool } from 'pg'
 import type { DB } from './types.js'
 
+export { initSqliteDB } from './init.js'
+
 export function createDB(): Kysely<DB> {
   if (process.env.DB_DRIVER === 'postgres') {
     const pool = new Pool({ connectionString: process.env.DATABASE_URL })

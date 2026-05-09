@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const InvoiceLineSchema = z.object({
   description: z.string().nullable().optional(),
-  quantity: z.number().positive(),
+  qty: z.number().positive().nullable().optional(),
   unit_price: z.number().nonnegative(),
   amount: z.number().nonnegative(),
   account_id: z.string().min(1),
@@ -21,3 +21,14 @@ export const CreateInvoiceSchema = z.object({
 })
 
 export type CreateInvoiceInput = z.infer<typeof CreateInvoiceSchema>
+
+export const UpdateInvoiceSchema = z.object({
+  customer_id: z.string().min(1).optional(),
+  due_date: z.string().regex(/^d{4}-d{2}-d{2}$/).optional(),
+  terms: z.string().nullable().optional(),
+  memo: z.string().nullable().optional(),
+  po_number: z.string().nullable().optional(),
+  tax_rate: z.number().min(0).max(100).optional(),
+  lines: z.array(InvoiceLineSchema).min(1).optional(),
+})
+export type UpdateInvoiceInput = z.infer<typeof UpdateInvoiceSchema>

@@ -10,6 +10,7 @@ module.exports = {
     '../../packages/api/dist/**/*',
     '../../packages/db/dist/**/*',
     '../../packages/shared/dist/**/*',
+    '../../apps/web/dist/**/*',
     'node_modules/**/*',
   ],
   mac: {

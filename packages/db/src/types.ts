@@ -581,7 +581,7 @@ export interface BankReconciliationsTable {
   beginning_balance: number
   ending_balance: number
   reconciled_balance: number
-  difference: number
+  difference?: number
   status: 'Open' | 'Reconciled'
   notes: string | null
   reconciled_at: string | null

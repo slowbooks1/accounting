@@ -22,6 +22,28 @@ interface CreateJournalEntryInput {
 
 export function createJournalService(db: Kysely<DB>) {
   return {
+    async list(companyId: string) {
+      const entries = await db
+        .selectFrom('journal_entries')
+        .selectAll()
+        .where('company_id', '=', companyId)
+        .orderBy('txn_date', 'desc')
+        .execute()
+
+      const result = []
+      for (const entry of entries) {
+        const lines = await db
+          .selectFrom('journal_lines')
+          .selectAll()
+          .where('journal_entry_id', '=', entry.id)
+          .execute()
+        const totalDebits = lines.filter(l => l.type === 'Debit').reduce((s, l) => s + (l.amount as number), 0)
+        const totalCredits = lines.filter(l => l.type === 'Credit').reduce((s, l) => s + (l.amount as number), 0)
+        result.push({ ...entry, total_debits: totalDebits, total_credits: totalCredits })
+      }
+      return result
+    },
+
     async create(input: CreateJournalEntryInput) {
       const totalDebits = input.lines
         .filter((l) => l.type === 'Debit')

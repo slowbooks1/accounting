@@ -153,6 +153,9 @@ CREATE TABLE IF NOT EXISTS company_info (
   updated_at            TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+INSERT OR IGNORE INTO company_info (id, company_id, legal_name)
+VALUES (1, 'default', 'My Company');
+
 -- ---------------------------------------------------------------------------
 -- Chart of Accounts
 -- type: Asset | Liability | Equity | Income | COGS | Expense | OtherIncome |
